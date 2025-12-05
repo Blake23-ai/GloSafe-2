@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GloSafe — Product</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="logo-wrap">
+      <svg class="logo" viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <filter id="glow2" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="3.5" result="coloredBlur"/>
+            <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <g filter="url(#glow2)">
+          <ellipse cx="35" cy="24" rx="16" ry="18" fill="#0ef36a"/>
+          <rect x="29" y="38" width="12" height="8" rx="2" fill="#cccccc"/>
+          <text x="58" y="32" font-family="Verdana" font-size="14" fill="#0ef36a" font-weight="700">GloSafe</text>
+        </g>
+      </svg>
+    </div>
+    <h1 class="brand">GloSafe</h1>
+  </header>
+
+  <main class="product-main">
+    <section class="product-hero">
+      <img src="assets/glow-cuff-placeholder.jpg"
+           alt="Glow in the dark arm cuff around a bicep"
+           class="cuff-image-large" />
+
+      <div class="product-info">
+        <h2>Glow-in-the-Dark Arm Cuff</h2>
+        <p class="price-range">Price: <strong>$15–$20</strong></p>
+
+        <!-- MATERIAL SECTION -->
+        <div class="info-section">
+          <h3>Material</h3>
+          <p>
+            This arm cuff is made with glow-in-the-dark <strong>TPU</strong>, a flexible,
+            long-lasting material that glows brightly and increases visibility in low-light conditions.
+          </p>
+        </div>
+
+        <!-- INTENTIONS SECTION -->
+        <div class="info-section">
+          <h3>Product Intentions</h3>
+          <p>
+            Our glow-in-the-dark arm bands are designed to ensure safety for humans 
+            while performing daily tasks with the risk of injury due to darkness.  
+            These products can be customized in color, size, shape, and embroidery to ensure 
+            every customer receives exactly what they want.
+          </p>
+          <p>
+            They are intended for anyone concerned with home safety such as parents or guardians, 
+            and for individuals who exercise at night like athletes or trainers who face a lack of vision 
+            due to darkness.
+          </p>
+        </div>
+
+        <!-- ORDER FORM -->
+        <form id="orderForm" onsubmit="return false;" class="order-form">
+
+          <fieldset>
+            <legend>Choose Color</legend>
+            <label><input type="radio" name="color" value="green" checked> Green</label>
+            <label><input type="radio" name="color" value="yellow"> Yellow</label>
+            <label><input type="radio" name="color" value="pink"> Pink</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Cuff Diameter</legend>
+            <label><input type="radio" name="diameter" value="3" checked> 3 inches</label>
+            <label><input type="radio" name="diameter" value="5"> 5 inches</label>
+            <label><input type="radio" name="diameter" value="7"> 7 inches</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Embroidery (Optional)</legend>
+            <label><input id="embCheckbox" type="checkbox"> Add Embroidery</label>
+            <input id="embText" type="text" maxlength="20" placeholder="Up to 20 characters" disabled>
+          </fieldset>
+
+          <button id="placeOrder" class="btn" type="button">Place Order</button>
+
+          <div id="orderResult" class="order-result"></div>
+
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year2"></span> GloSafe</p>
+  </footer>
+
+  <script>
+    document.getElementById("year2").textContent = new Date().getFullYear();
+
+    const embCheckbox = document.getElementById("embCheckbox");
+    const embText = document.getElementById("embText");
+    const placeOrder = document.getElementById("placeOrder");
+    const orderResult = document.getElementById("orderResult");
+
+    embCheckbox.addEventListener("change", () => {
+      embText.disabled = !embCheckbox.checked;
+      if (!embCheckbox.checked) embText.value = "";
+    });
+
+    placeOrder.addEventListener("click", () => {
+      const embroidery = embCheckbox.checked && embText.value.trim().length > 0;
+      const total = embroidery ? 20 : 15;
+      orderResult.innerHTML = `<p><strong>Your total today will be $${total}</strong></p>`;
+    });
+  </script>
+
+</body>
+</html>
