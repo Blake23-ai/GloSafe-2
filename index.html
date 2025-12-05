@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GloSafe — Home</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo-wrap">
+      <svg class="logo" viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="3.5" result="coloredBlur"/>
+            <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <g filter="url(#glow)">
+          <ellipse cx="35" cy="24" rx="16" ry="18" fill="#0ef36a"/>
+          <rect x="29" y="38" width="12" height="8" rx="2" fill="#cccccc"/>
+          <text x="58" y="32" font-family="Verdana, sans-serif" font-size="14" fill="#0ef36a" font-weight="700">GloSafe</text>
+        </g>
+      </svg>
+    </div>
+    <h1 class="brand">GloSafe</h1>
+  </header>
+
+  <main class="main-content">
+    
+    <!-- PRODUCT IMAGE LINK -->
+    <section class="hero">
+      <a href="product.html" aria-label="Open product page for Glow Cuff">
+        <img src="assets/glow-cuff-placeholder.jpg" 
+             alt="Glow in the dark arm cuff showing BDB letters"
+             class="cuff-image" />
+      </a>
+    </section>
+
+    <!-- MATERIAL INFORMATION -->
+    <section class="info-section">
+      <h2>Made With Glow-in-the-Dark TPU Material</h2>
+      <p>
+        Our arm cuffs are created using a flexible, durable, and fully glow-in-the-dark 
+        <strong>TPU (Thermoplastic Polyurethane)</strong> material.  
+        This material is designed to charge from natural or artificial light and shine brightly 
+        in dark environments, increasing visibility and reducing risk.
+      </p>
+    </section>
+
+    <!-- INTENTIONS SECTION -->
+    <section class="info-section">
+      <h2>Our Intentions With This Product</h2>
+      <p>
+        Our glow-in-the-dark arm bands are designed to ensure safety for humans 
+        while performing daily tasks with the risk of injury due to darkness.  
+        These products are also customizable in color, size, shape, and embroidery, 
+        ensuring every customer’s maximized satisfaction.
+      </p>
+      <p>
+        These products are intended for anyone who is concerned with home safety such as 
+        a parent or guardian, and for those who care about their safety during exercise, 
+        like athletes or trainers, while experiencing limited vision due to darkness.
+      </p>
+    </section>
+
+    <!-- VIDEO SECTION -->
+    <section class="video-section">
+      <h2>Safety Story</h2>
+      <video controls poster="assets/video-poster.jpg" class="safety-video">
+        <source src="assets/safety-demo-placeholder.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <p class="video-caption">
+        A boy runs at night and is nearly hit by a car, but the glowing cuff saves him.  
+        He turns to the camera and says:  
+        <em>"You should really invest in a GloSafe arm band for your family.  
+        You never know — it might save your life."</em>
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> GloSafe</p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
